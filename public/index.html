@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0f24">
+<title>BioArena · Repaso del cuerpo humano</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧬%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#080d21; --bg2:#10234a; --ink:#eef3ff; --muted:#a3b4d6; --dim:#6f82aa;
+  --glass:rgba(255,255,255,.07); --glass2:rgba(255,255,255,.11); --line:rgba(255,255,255,.14);
+  --mint:#5eead4; --coral:#ff6b81; --amber:#ffd166; --violet:#b69cff; --sky:#5bb4ff; --green:#34d399; --red:#ff6b6b;
+  --o0:#e8435a; --o1:#2f7de1; --o2:#d98e04; --o3:#1fae7f;
+  --display:'Fredoka','Nunito',system-ui,sans-serif; --body:'Nunito',system-ui,sans-serif;
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--body);color:var(--ink);background:#0a1430;font-size:16px;line-height:1.45;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3{font-family:var(--display);margin:0;font-weight:600}
+
+/* --- fondo de células --- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%,#0c3a52)}
+.cell{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(94,234,212,.30),rgba(94,234,212,.07) 55%,rgba(94,234,212,0) 72%);border:1px solid rgba(94,234,212,.16);animation:float 26s ease-in-out infinite;filter:blur(.4px)}
+.cell::after{content:"";position:absolute;width:26%;height:26%;left:38%;top:36%;border-radius:50%;background:radial-gradient(circle,rgba(182,156,255,.55),rgba(182,156,255,0) 70%)}
+.cell.v{background:radial-gradient(circle at 35% 30%,rgba(182,156,255,.28),rgba(182,156,255,.06) 55%,transparent 72%);border-color:rgba(182,156,255,.16)}
+.cell.c{background:radial-gradient(circle at 35% 30%,rgba(255,107,129,.22),rgba(255,107,129,.05) 55%,transparent 72%);border-color:rgba(255,107,129,.14)}
+@keyframes float{0%,100%{transform:translate(0,0) rotate(0)}33%{transform:translate(28px,-40px) rotate(40deg)}66%{transform:translate(-30px,24px) rotate(-30deg)}}
+
+/* --- estructura --- */
+#app{position:relative;z-index:1;min-height:100vh;min-height:100dvh;padding:max(18px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+.screen{display:none;max-width:1100px;margin:0 auto;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+.screen.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:20px;box-shadow:0 20px 50px -25px rgba(0,0,0,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:16px;font-family:var(--display);font-weight:600;font-size:18px;transition:transform .15s,box-shadow .2s,filter .2s;user-select:none}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:linear-gradient(135deg,#34d3b9,#3aa0ff);color:#06213a;box-shadow:0 10px 28px -10px rgba(58,200,220,.7)}
+.btn.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{background:var(--glass2);border:1px solid var(--line)}
+.btn.ghost:hover{background:rgba(255,255,255,.17)}
+.btn.small{padding:8px 14px;font-size:15px;border-radius:12px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.muted{color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);font-weight:700;font-size:14px;white-space:nowrap}
+
+/* --- avatar --- */
+.av{--s:44px;width:var(--s);height:var(--s);border-radius:50%;display:grid;place-items:center;font-size:calc(var(--s)*.54);flex:none;background:var(--c,#3aa0ff);box-shadow:inset 0 -6px 12px rgba(0,0,0,.18),inset 0 4px 10px rgba(255,255,255,.28),0 4px 12px -4px rgba(0,0,0,.5);line-height:1}
+
+/* --- inicio --- */
+#home{max-width:540px;padding-top:4vh}
+.logo{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:6px}
+.logo .mark{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,#34d3b9,#8b7bff);box-shadow:0 14px 34px -12px rgba(120,120,255,.8);transform:rotate(-6deg)}
+.logo h1{font-size:clamp(40px,9vw,54px);letter-spacing:.5px;background:linear-gradient(90deg,#e9fffb,#9be7ff 50%,#c9b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{text-align:center;color:var(--muted);margin:0 0 22px;font-weight:600}
+.field-label{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.name-row{display:flex;gap:14px;align-items:center}
+.name-row .av{--s:64px}
+input[type=text]{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:rgba(8,13,33,.55);color:var(--ink);font:700 18px var(--body);outline:none;transition:border-color .2s,box-shadow .2s}
+input[type=text]:focus{border-color:var(--mint);box-shadow:0 0 0 4px rgba(94,234,212,.15)}
+input::placeholder{color:var(--dim)}
+.av-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+.av-grid button{aspect-ratio:1;border-radius:12px;background:var(--glass);border:1.5px solid transparent;font-size:22px;transition:transform .15s,background .2s}
+.av-grid button:hover{transform:scale(1.12);background:var(--glass2)}
+.av-grid button.sel{border-color:var(--mint);background:rgba(94,234,212,.18)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:32px;height:32px;border-radius:50%;background:var(--c);border:3px solid transparent;transition:transform .15s}
+.sw button:hover{transform:scale(1.15)}
+.sw button.sel{border-color:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.sep{display:flex;align-items:center;gap:12px;color:var(--dim);font-weight:700;margin:18px 0 6px;font-size:14px}
+.sep::before,.sep::after{content:"";height:1px;flex:1;background:var(--line)}
+.join-row{display:flex;gap:10px}
+.join-row input{text-transform:uppercase;letter-spacing:.35em;text-align:center;font-family:var(--display);font-size:22px;max-width:170px}
+.err{color:#ffb3bd;font-weight:700;min-height:22px;margin-top:10px;text-align:center}
+.foot{text-align:center;color:var(--dim);font-size:13px;margin-top:16px}
+
+/* --- lobby --- */
+.topbar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.code-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.code{display:flex;gap:7px}
+.code span{width:46px;height:56px;border-radius:14px;display:grid;place-items:center;font:700 32px var(--display);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid var(--line)}
+.lobby-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.tabs{display:none;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:11px;border-radius:14px;background:var(--glass);border:1px solid var(--line);font-weight:800}
+.tabs button.on{background:linear-gradient(135deg,rgba(52,211,185,.35),rgba(58,160,255,.35));border-color:var(--mint)}
+.card h2{font-size:22px;margin-bottom:4px}
+.count{margin-left:auto;font-weight:800;color:var(--muted)}
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin:14px 0}
+.pt{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:16px;background:var(--glass);border:1px solid var(--line);position:relative;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+.pt .av{--s:38px}
+.pt b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;font-size:15px}
+.pt.off{opacity:.45}
+.pt .tag{font-size:11px;color:var(--amber);font-weight:800}
+.pt .x{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:#3a1d33;border:1px solid var(--line);font-size:11px;display:none}
+.pt:hover .x{display:block}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.settings{display:grid;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:9px 16px;border-radius:12px;background:var(--glass);border:1.5px solid var(--line);font-weight:800}
+.seg button.on{background:rgba(94,234,212,.2);border-color:var(--mint)}
+.seg button:disabled{cursor:default}
+.wait{text-align:center;color:var(--muted);font-weight:700;padding:14px 0 4px}
+.dots::after{content:"";animation:dots 1.4s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+/* --- temario --- */
+.syl{max-height:min(68vh,640px);overflow:auto;margin:12px -6px 0;padding:0 6px;scrollbar-width:thin}
+.syl details{background:var(--glass);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.syl summary{cursor:pointer;padding:12px 14px;font:600 17px var(--display);list-style:none;display:flex;gap:10px;align-items:center}
+.syl summary::-webkit-details-marker{display:none}
+.syl summary::after{content:"＋";margin-left:auto;color:var(--mint)}
+.syl details[open] summary::after{content:"−"}
+.syl details[open]{background:var(--glass2)}
+.syl .body{padding:2px 16px 14px;font-size:15px}
+.syl ul{margin:6px 0;padding-left:18px}
+.syl li{margin:4px 0}
+.syl b{color:var(--mint)}
+.syl .tip{margin-top:8px;padding:8px 12px;border-radius:10px;background:rgba(255,209,102,.12);border:1px dashed rgba(255,209,102,.4);color:#ffe6a8;font-size:14px}
+.note{font-size:13px;color:var(--amber);font-weight:700}
+
+/* --- pregunta --- */
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.hud .grow{flex:1}
+.ring{--p:100;--c:var(--mint);width:62px;height:62px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(255,255,255,.14) 0);display:grid;place-items:center;position:relative;flex:none}
+.ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#0d1a3a}
+.ring span{position:relative;font:700 24px var(--display)}
+.ring.low{--c:var(--red);animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.08)}}
+.qcard{padding:clamp(20px,4vw,34px);text-align:center;margin-bottom:14px}
+.qcard h2{font-size:clamp(22px,4.2vw,34px);line-height:1.25}
+.qtopic{color:var(--mint);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:18px;min-height:78px;font-weight:800;font-size:clamp(15px,2.4vw,19px);background:var(--c);box-shadow:0 8px 0 -2px rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.25);transition:transform .15s,filter .2s,opacity .25s;position:relative}
+.opt.o0{--c:var(--o0)}.opt.o1{--c:var(--o1)}.opt.o2{--c:var(--o2)}.opt.o3{--c:var(--o3)}
+.opt:hover:not(:disabled){transform:translateY(-3px);filter:brightness(1.1)}
+.opt .l{width:36px;height:36px;border-radius:12px;background:rgba(0,0,0,.25);display:grid;place-items:center;font:700 19px var(--display);flex:none}
+.opt.tf{justify-content:center;font-size:22px;font-family:var(--display);min-height:90px}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.35;filter:saturate(.5)}
+.opt.picked{outline:4px solid #fff;outline-offset:3px}
+.opt.right{box-shadow:0 0 0 4px var(--green),0 0 34px rgba(52,211,153,.6)}
+.opt.wrong{filter:saturate(.4) brightness(.8)}
+.opt .cnt{margin-left:auto;white-space:nowrap;flex:none;background:rgba(0,0,0,.3);border-radius:99px;padding:3px 11px;font-size:14px}
+.opt .mk{font-size:22px}
+.status{text-align:center;margin-top:16px;color:var(--muted);font-weight:700;min-height:26px}
+
+/* --- resultado + ranking --- */
+.rgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+.banner{border-radius:20px;padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:14px;font-family:var(--display);font-size:26px;font-weight:600;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.banner.ok{background:linear-gradient(135deg,rgba(52,211,153,.3),rgba(52,211,153,.1));border:1px solid rgba(52,211,153,.55)}
+.banner.ko{background:linear-gradient(135deg,rgba(255,107,107,.28),rgba(255,107,107,.08));border:1px solid rgba(255,107,107,.5)}
+.banner.no{background:var(--glass2);border:1px solid var(--line)}
+.banner .pts{margin-left:auto;font-size:30px;color:var(--amber)}
+.banner small{display:block;font:700 14px var(--body);color:var(--muted)}
+.expl{margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.3)}
+.expl b{color:var(--mint)}
+.rank{display:grid;gap:7px;margin-top:12px}
+.rk{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:15px;background:var(--glass);border:1px solid transparent;animation:slide .5s both;animation-delay:calc(var(--i)*45ms)}
+.rk.me{background:linear-gradient(90deg,rgba(94,234,212,.25),rgba(58,160,255,.18));border-color:rgba(94,234,212,.7)}
+.rk .n{width:30px;text-align:center;font:700 19px var(--display);flex:none}
+.rk .av{--s:36px}
+.rk .nm{font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk .nm small{display:block;font-weight:700;color:var(--amber);font-size:11px;line-height:1}
+.rk .g{color:var(--green);font-weight:800;font-size:14px}
+.rk .sc{font:700 18px var(--display);min-width:56px;text-align:right}
+.rk .d{font-size:12px;font-weight:800;width:34px;text-align:center}
+.d.up{color:var(--green)}.d.dn{color:var(--red)}.d.eq{color:var(--dim)}
+.rk.off{opacity:.5}
+.gap{text-align:center;color:var(--dim);letter-spacing:.4em;line-height:.8}
+@keyframes slide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.nextbar{margin-top:18px;display:flex;align-items:center;gap:14px}
+.nextbar .track{flex:1;height:10px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.nextbar .fill{height:100%;width:100%;background:linear-gradient(90deg,var(--mint),var(--sky));border-radius:9px}
+.link{color:var(--mint);font-weight:800;text-decoration:underline;text-underline-offset:3px;margin-top:10px;display:inline-block}
+
+/* --- final --- */
+.final-title{text-align:center;margin:6px 0 4px;font-size:clamp(32px,7vw,46px)}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:26px 0 10px;min-height:260px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:6px;width:min(30%,170px)}
+.pod .av{--s:72px}
+.pod.p1 .av{--s:92px}
+.pod .nm{font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .sc{font:600 18px var(--display);color:var(--amber)}
+.pod .blk{width:100%;border-radius:16px 16px 0 0;display:grid;place-items:start center;padding-top:10px;font:700 38px var(--display);background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.07));border:1px solid var(--line);border-bottom:0;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.9,.2,1) both}
+.pod.p1 .blk{height:150px;background:linear-gradient(180deg,rgba(255,209,102,.6),rgba(255,209,102,.12))}
+.pod.p2 .blk{height:108px}.pod.p3 .blk{height:78px}
+.pod.p2{animation:in .6s .3s both}.pod.p3{animation:in .6s .15s both}.pod.p1{animation:in .6s .55s both}
+@keyframes grow{from{transform:scaleY(0)}}
+.crown{font-size:34px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(6deg)}}
+.final-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:10px}
+.rev{display:grid;gap:10px;margin-top:12px}
+.rev .it{padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);font-size:15px}
+.rev .it b.q{display:block;margin-bottom:6px}
+.rev .tg{font-size:12px;font-weight:800;color:var(--mint);letter-spacing:.05em;text-transform:uppercase}
+.rev .you{color:#ffb3bd}.rev .ok{color:#8ff0c3}
+.score-big{font:700 44px var(--display);color:var(--amber);line-height:1}
+canvas#confetti{position:fixed;inset:0;z-index:5;pointer-events:none}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:#1a2650;border:1px solid var(--line);padding:11px 20px;border-radius:14px;font-weight:800;opacity:0;transition:.3s;z-index:20;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.conn{position:fixed;top:10px;right:10px;z-index:20;background:#4a2030;border:1px solid var(--red);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:800;display:none}
+.conn.show{display:block}
+
+@media (max-width:860px){
+  .lobby-grid,.rgrid,.final-grid{grid-template-columns:1fr}
+  .tabs{display:flex}
+  .lobby-grid .card{display:none}
+  .lobby-grid[data-tab=players] #cardPlayers,.lobby-grid[data-tab=syl] #cardSyl{display:block}
+  .syl{max-height:none}
+}
+@media (max-width:560px){
+  .opts{grid-template-columns:1fr}
+  .opts.tf{grid-template-columns:1fr 1fr}
+  .opt{min-height:64px;padding:12px 14px}
+  .av-grid{grid-template-columns:repeat(6,1fr)}
+  .code span{width:40px;height:50px;font-size:28px}
+  .banner{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="cell" style="width:340px;height:340px;left:-80px;top:8%"></div>
+  <div class="cell v" style="width:220px;height:220px;right:6%;top:4%;animation-delay:-8s"></div>
+  <div class="cell c" style="width:160px;height:160px;left:42%;top:60%;animation-delay:-14s"></div>
+  <div class="cell" style="width:420px;height:420px;right:-120px;bottom:-60px;animation-delay:-4s"></div>
+  <div class="cell v" style="width:120px;height:120px;left:12%;bottom:10%;animation-delay:-19s"></div>
+  <div class="cell c" style="width:260px;height:260px;right:30%;top:-90px;animation-delay:-11s"></div>
+</div>
+<div class="conn" id="conn">Reconectando…</div>
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+
+<main id="app">
+
+<!-- INICIO -->
+<section id="home" class="screen active">
+  <div class="logo"><div class="mark">🧬</div><h1>BioArena</h1></div>
+  <p class="tagline">Repaso por equipos · Tema 1: El cuerpo humano</p>
+  <div class="card">
+    <div class="field-label" style="margin-top:0">Tu personaje</div>
+    <div class="name-row">
+      <div class="av" id="prevAv">🧬</div>
+      <input type="text" id="name" maxlength="14" placeholder="Tu nombre" autocomplete="off" aria-label="Tu nombre">
+    </div>
+    <div class="field-label">Avatar</div>
+    <div class="av-grid" id="avGrid"></div>
+    <div class="field-label">Color</div>
+    <div class="sw" id="swatches"></div>
+    <button class="btn primary" id="btnCreate" style="width:100%;margin-top:22px">✨ Crear partida</button>
+    <div class="sep">o únete a la de un amigo</div>
+    <div class="join-row">
+      <input type="text" id="code" maxlength="4" placeholder="CÓDIGO" autocomplete="off" aria-label="Código de la partida">
+      <button class="btn ghost" id="btnJoin" style="flex:1">Unirme →</button>
+    </div>
+    <div class="err" id="homeErr" role="alert"></div>
+  </div>
+  <div class="foot">Hasta 30 jugadores · Todos responden la misma pregunta a la vez</div>
+</section>
+
+<!-- LOBBY -->
+<section id="lobby" class="screen">
+  <div class="topbar">
+    <div class="code-box">
+      <div><div class="muted" style="font-weight:800;font-size:12px;letter-spacing:.08em">CÓDIGO DE LA PARTIDA</div><div class="code" id="codeTiles"></div></div>
+      <button class="btn ghost small" id="btnCopy">🔗 Copiar enlace</button>
+    </div>
+    <button class="btn ghost small" id="btnLeave">Salir</button>
+  </div>
+  <div class="tabs" id="tabs"><button data-t="players" class="on">👥 Jugadores</button><button data-t="syl">📖 Temario</button></div>
+  <div class="lobby-grid" id="lobbyGrid" data-tab="players">
+    <div class="card" id="cardPlayers">
+      <div style="display:flex;align-items:center"><h2>Sala de espera</h2><span class="count" id="count"></span></div>
+      <div class="muted" id="lobbyHint" style="font-weight:600">Pasa el código o el enlace a tus amigos.</div>
+      <div class="players" id="players"></div>
+      <div class="settings" id="settings"></div>
+      <div id="startArea"></div>
+    </div>
+    <div class="card" id="cardSyl">
+      <h2>📖 Temario</h2>
+      <div class="note">Repasa mientras esperas. Se cierra cuando empiece la partida.</div>
+      <div class="syl" id="syl"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTA -->
+<section id="question" class="screen">
+  <div class="hud">
+    <span class="pill" id="qNum"></span>
+    <span class="pill" id="qScore"></span>
+    <span class="grow"></span>
+    <div class="ring" id="ring"><span id="ringNum">20</span></div>
+  </div>
+  <div class="card qcard">
+    <div class="qtopic" id="qTopic"></div>
+    <h2 id="qText"></h2>
+  </div>
+  <div class="opts" id="opts"></div>
+  <div class="status" id="qStatus"></div>
+</section>
+
+<!-- RESULTADO DE RONDA -->
+<section id="reveal" class="screen">
+  <div class="hud">
+    <span class="pill" id="rNum"></span>
+    <span class="grow"></span>
+    <span class="pill" id="rStreak" style="display:none"></span>
+  </div>
+  <div class="rgrid">
+    <div>
+      <div id="banner"></div>
+      <div class="opts" id="rOpts"></div>
+      <div class="expl" id="expl"></div>
+    </div>
+    <div class="card">
+      <h2>🏅 Clasificación</h2>
+      <div class="rank" id="rank"></div>
+      <div id="rankMore"></div>
+    </div>
+  </div>
+  <div class="nextbar">
+    <div class="track"><div class="fill" id="nfill"></div></div>
+    <span class="pill" id="nsec"></span>
+    <button class="btn primary small" id="btnNext" style="display:none">Siguiente →</button>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section id="final" class="screen">
+  <h1 class="final-title">🏆 ¡Fin de la partida!</h1>
+  <div class="podium" id="podium"></div>
+  <div class="final-grid">
+    <div class="card">
+      <h2>Clasificación final</h2>
+      <div class="rank" id="finalRank"></div>
+    </div>
+    <div class="card">
+      <h2>📝 Tu repaso</h2>
+      <div id="myResult"></div>
+      <div class="rev" id="review"></div>
+    </div>
+  </div>
+  <div class="nextbar" style="justify-content:center;margin-top:22px;gap:12px;flex-wrap:wrap">
+    <button class="btn primary" id="btnAgain" style="display:none">🔁 Jugar otra vez</button>
+    <button class="btn ghost" id="btnExit">Salir</button>
+  </div>
+  <div class="wait" id="againWait" style="display:none">Esperando a que el anfitrión inicie otra partida<span class="dots"></span></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AVATARS=['🧬','🔬','🦠','🧠','🦴','🩸','🧫','🧪','🍄','🌱','🐙','🦊','🐼','🐸','🦁','🐯','🐵','🦄','🐧','🐢','🦉','🐬','🦖','🐝'];
+const COLORS=['#ff5d73','#ff9f43','#f5c518','#2ecc9a','#3aa0ff','#8b7bff','#e56bd6','#2dd4bf'];
+const LETTERS=['A','B','C','D'];
+
+/* ------------------------------ TEMARIO ------------------------------ */
+const SYL=[
+['🧍','Definiciones y posición anatómica',`
+<ul><li><b>Anatomía:</b> estructura y disposición de las partes del cuerpo.</li>
+<li><b>Fisiología:</b> función o funciones de las distintas partes del cuerpo.</li>
+<li><b>Patología:</b> alteración anatómica y/o fisiológica de tejidos u órganos enfermos ⇒ enfermedad, dolencia.</li>
+<li><b>Trastorno:</b> alteración del funcionamiento normal sin que haya una causa orgánica clara.</li>
+<li><b>Histología:</b> rama de la anatomía que estudia los tejidos.</li></ul>
+<p><b>Posición anatómica</b> (de referencia, por convenio): cabeza recta y mirada al frente; brazos extendidos junto al cuerpo con las palmas hacia delante; miembros inferiores juntos con los pies paralelos.</p>
+<p><b>Planos:</b> <b>sagital</b> (derecha / izquierda), <b>frontal o coronal</b> (anterior / posterior), <b>transversal u horizontal</b> (superior / inferior).</p>`],
+['🌿','Seres vivos y niveles de organización',`
+<ul><li><b>5 reinos:</b> animal · vegetal · hongos (setas, mohos, levaduras) · protista o protoctista (protozoos y algas) · monera o procariota (bacterias).</li>
+<li><b>Ser humano:</b> reino animal, pluricelular eucariota.</li></ul>
+<p><b>Niveles de organización:</b> Atómico ⇒ Molecular ⇒ Celular ⇒ Tisular ⇒ Órgano ⇒ Sistema y Aparato ⇒ Organismo.</p>
+<ul><li><b>Principio de emergencia:</b> cada nivel superior engloba todos los anteriores.</li>
+<li><b>Propiedades emergentes:</b> las que surgen en un nivel y no estaban en el anterior.</li></ul>`],
+['⚛️','Bioelementos, agua y sales',`
+<ul><li><b>Primarios:</b> C, H, O, N (~96 %) y P, S (~3 %).</li>
+<li><b>Secundarios (~1 %):</b> Na, K, Ca, Cl.</li>
+<li><b>Oligoelementos (~0,1 %):</b> Fe, Mg, Cu, Mo, Cr…</li></ul>
+<p><b>Biomoléculas inorgánicas:</b> están en seres vivos y en materia inerte (agua, sales minerales). <b>Orgánicas:</b> exclusivas de seres vivos (glúcidos, lípidos, proteínas, ácidos nucleicos y vitaminas).</p>
+<ul><li><b>H₂O (~65 %):</b> regula la temperatura, transporta sustancias, elimina desechos y es el medio de las reacciones celulares.</li>
+<li><b>O₂:</b> obtención de energía en la célula (función energética).</li>
+<li><b>Sales minerales:</b> disueltas (iones) → función <b>reguladora</b>; sólidas → función <b>estructural</b>.</li></ul>`],
+['🍬','Glúcidos y lípidos',`
+<p><b>Glúcidos</b> (abundantes en alimentos vegetales):</p>
+<ul><li><b>Monosacáridos:</b> dulces, absorción rápida. Ej.: glucosa, <b>fructosa</b>.</li>
+<li><b>Disacáridos:</b> dulces, absorción rápida. Ej.: sacarosa, lactosa, maltosa.</li>
+<li><b>Polisacáridos:</b> sin sabor dulce, muchos monosacáridos unidos. Ej.: almidón, glucógeno, celulosa.</li></ul>
+<p>Función energética (1 g glucosa → <b>4 kcal</b>) y estructural (celulosa: pared celular vegetal; en el humano, fibra alimentaria).</p>
+<p><b>Lípidos:</b></p>
+<ul><li><b>Energética:</b> grasas o triglicéridos, los más abundantes. 1 g grasa → <b>9 kcal</b>. Saturadas (mantequilla), insaturadas (aceite de oliva), TRANS (margarina).</li>
+<li><b>Estructural:</b> fosfolípidos y colesterol forman las membranas biológicas.</li>
+<li><b>Reguladora:</b> hormonas sexuales y vitaminas liposolubles (A, D, E, K).</li></ul>`],
+['🥩','Proteínas, ácidos nucleicos y vitaminas',`
+<p><b>Proteínas</b> (origen animal y vegetal): grandes moléculas formadas por <b>aminoácidos</b>.</p>
+<ul><li><b>Estructural:</b> los «ladrillos» del cuerpo.</li>
+<li><b>Reguladora:</b> enzimas (velocidad de reacciones), insulina, transporte (hemoglobina–O₂) y defensa (anticuerpos).</li></ul>
+<p><b>Ácidos nucleicos:</b> unión de <b>nucleótidos</b>. ADN (ácido desoxirribonucleico) y ARN (ácido ribonucleico).</p>
+<p><b>Vitaminas</b> (poca cantidad, pero indispensables):</p>
+<ul><li><b>Hidrosolubles:</b> <b>C</b> (ác. ascórbico): crecimiento de tejidos, cítricos · <b>Complejo B</b> (son 8): sistema nervioso y glóbulos rojos, pescado y carne.</li>
+<li><b>Liposolubles:</b> <b>A</b> (retinol): visión, frutas naranjas y leche · <b>D</b> (calciferol): absorción de calcio, pescado azul y leche · <b>E</b> (tocoferol): protege las células y los epitelios, aceites vegetales · <b>K</b>: coagulación, verduras de hoja verde.</li></ul>`],
+['🔬','La célula',`
+<p>Unidad más pequeña capaz de realizar las <b>tres funciones vitales: nutrición, relación y reproducción</b>. Tamaño entre 5 y 120 µm: hace falta microscopio (óptico m.o. o electrónico m.e.).</p>
+<ul><li><b>Procariota:</b> unicelular, <b>sin núcleo</b>; ADN disperso en el <b>nucleoide</b>; sin orgánulos membranosos.</li>
+<li><b>Eucariota:</b> forma seres pluricelulares; con <b>núcleo</b> (ADN separado por membrana nuclear) y orgánulos membranosos.</li>
+<li><b>Vegetal:</b> nutrición <b>autótrofa</b> (cloroplastos), pared celular y gran vacuola.</li>
+<li><b>Animal:</b> nutrición <b>heterótrofa</b>, centrosoma y numerosas vacuolas pequeñas.</li></ul>`],
+['🚪','Membrana plasmática y transporte',`
+<p>Separa el medio interno del extracelular y es <b>semipermeable</b>. Bicapa de <b>fosfolípidos</b> (cabezas polares hacia fuera, colas apolares hacia dentro) con proteínas y otros lípidos insertados.</p>
+<ul><li><b>Difusión pasiva:</b> a favor de gradiente (de más a menos concentración), sin energía. Un tipo es la <b>ósmosis</b>: paso de agua de la zona más diluida a la menos diluida hasta el equilibrio osmótico.</li>
+<li><b>Transporte activo:</b> en contra de gradiente (de menos a más concentración), con energía (ATP).</li>
+<li><b>Endocitosis:</b> la membrana rodea la sustancia y forma una vesícula interna (caso particular: <b>fagocitosis</b>).</li>
+<li><b>Exocitosis:</b> una vesícula se fusiona con la membrana y libera su contenido fuera.</li></ul>
+<p>Moléculas pequeñas (H₂O, O₂): difusión / transporte activo. Moléculas grandes: endo y exocitosis.</p>`],
+['🏭','Orgánulos del citoplasma',`
+<p><b>Citoplasma:</b> medio interno de la célula; el <b>citosol</b> (disolución gelatinosa rica en agua) contiene los orgánulos.</p>
+<ul><li><b>Retículo endoplasmático rugoso (RER):</b> con ribosomas; produce, almacena y transporta <b>proteínas</b>. <b>REL:</b> sin ribosomas; <b>lípidos</b>.</li>
+<li><b>Ribosomas:</b> no membranosos; fabrican proteínas.</li>
+<li><b>Aparato de Golgi:</b> modifica lo que llega del RE y lo empaqueta en vesículas.</li>
+<li><b>Lisosomas:</b> vesículas con digestión celular; se forman en el Golgi.</li>
+<li><b>Mitocondrias:</b> doble membrana; <b>respiración celular</b> (necesita O₂ y da energía).</li>
+<li><b>Centrosoma:</b> dos centriolos; división celular y citoesqueleto.</li>
+<li><b>Citoesqueleto:</b> red de filamentos proteicos; soporte y movimiento (no es un verdadero orgánulo).</li>
+<li><b>Vacuolas:</b> almacenan agua con sustancias de reserva o desecho.</li></ul>`],
+['🧬','Núcleo, ADN y división celular',`
+<ul><li><b>Núcleo:</b> contiene el ADN y dirige la actividad celular. Tiene membrana nuclear (doble, porosa), nucleoplasma, <b>nucleolo</b> (fabrica ribosomas) y ADN.</li>
+<li><b>ADN:</b> doble hélice. Como <b>cromatina</b> (núcleo interfásico, se duplica) o como <b>cromosomas</b> (núcleo en división).</li>
+<li><b>Humano:</b> 46 cromosomas (23 de cada progenitor): 22 pares de autosomas + 1 par sexual (XX mujer, XY hombre).</li>
+<li><b>Mitosis:</b> células somáticas (formación, crecimiento y regeneración). 1 célula madre 2n → 2 hijas iguales.</li>
+<li><b>Meiosis:</b> células germinales. 1 célula 2n → 4 células haploides (n).</li>
+<li><b>Gen:</b> fragmento de ADN que codifica una proteína. Ej.: gen <b>TYR</b> (cromosoma 11) → tirosinasa → melanina; su mutación causa albinismo.</li>
+<li><b>Dogma central:</b> ADN → ARN → proteína.</li></ul>`],
+['💧','Medio interno, homeostasis y células madre',`
+<ul><li><b>Medio interno:</b> líquido extracelular que rodea las células. Dos compartimentos: <b>intravascular</b> (dentro de los vasos) e <b>intersticial</b> (baña las células).</li>
+<li><b>Matriz extracelular:</b> parte más o menos sólida del medio interno.</li>
+<li><b>Homeostasis:</b> procesos que mantienen el equilibrio (composición y propiedades) del medio interno.</li>
+<li><b>Célula madre:</b> se multiplica y origina todas las demás.</li>
+<li><b>Célula especializada:</b> forma y citoplasma adaptados a una función concreta.</li></ul>`],
+['🧱','Los tejidos',`
+<p><b>Tejido:</b> células similares que cooperan en una función común. Cuatro tipos: conectivo, epitelial, nervioso y muscular.</p>
+<ul><li><b>Conectivo</b> (mucha matriz; une, sostiene y protege): <b>conjuntivo</b> (fibroblastos → colágeno: ligamentos y tendones) · <b>sanguíneo</b> (glóbulos rojos, blancos y plaquetas en plasma) · <b>adiposo</b> (adipocitos: aislante y reserva) · <b>cartilaginoso</b> (condrocitos) · <b>óseo</b> (osteocitos y matriz mineralizada; la médula ósea roja produce células sanguíneas).</li>
+<li><b>Epitelial</b> (células muy unidas, poca matriz): <b>revestimiento</b> (epidermis: muchas capas; mucosas; endotelios: una capa en vasos y corazón) y <b>glandular</b> (exocrinas con conductos, p. ej. sudoríparas · endocrinas, hormonas a la sangre sin conductos, p. ej. tiroides · mixtas, p. ej. páncreas).</li>
+<li><b>Nervioso:</b> neuronas (impulso nervioso) y células gliales (nutren, protegen, soportan).</li>
+<li><b>Muscular</b> (miocitos): <b>esquelético</b> (estriado, rápido, voluntario) · <b>liso</b> (lento, involuntario; estómago, útero) · <b>cardiaco</b> (estriado, rápido, involuntario).</li></ul>`],
+['🫀','Órganos, sistemas, aparatos y organismo',`
+<ul><li><b>Órgano:</b> varios tejidos que colaboran en una función. Ej.: corazón.</li>
+<li><b>Sistema:</b> órganos formados por tejidos <u>similares</u>. Ej.: sistema nervioso.</li>
+<li><b>Aparato:</b> órganos formados por tejidos <u>diferentes</u>. Ej.: aparato locomotor.</li>
+<li><b>Organismo:</b> conjunto de sistemas y aparatos que forman un ser vivo.</li></ul>
+<p><b>Nutrición:</b> digestivo, respiratorio, excretor, circulatorio. <b>Relación:</b> receptores sensoriales, sistema nervioso, sistema endocrino, aparato locomotor. <b>Reproducción:</b> aparato reproductor masculino y femenino.</p>`],
+];
+
+/* ------------------------------ ESTADO ------------------------------ */
+let S=null, offset=0, es=null, session=null, viewKey='', locked=false, prof={name:'',avatar:'🧬',color:COLORS[4]};
+try{ session=JSON.parse(localStorage.getItem('bioarena.s')||'null'); const p=JSON.parse(localStorage.getItem('bioarena.p')||'null'); if(p) prof=Object.assign(prof,p);}catch(e){}
+
+const saveSession=()=>{try{session?localStorage.setItem('bioarena.s',JSON.stringify(session)):localStorage.removeItem('bioarena.s')}catch(e){}};
+const saveProf=()=>{try{localStorage.setItem('bioarena.p',JSON.stringify(prof))}catch(e){}};
+const avHTML=(p,s)=>`<div class="av" style="--c:${esc(p.color)};${s?`--s:${s}px`:''}">${esc(p.avatar)}</div>`;
+
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600);}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo(0,0);}
+
+async function api(path,body){
+  try{
+    const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const d=await r.json().catch(()=>({}));
+    return {ok:r.ok,status:r.status,data:d};
+  }catch(e){return {ok:false,status:0,data:{error:'Sin conexión con el servidor'}};}
+}
+const act=(type,extra)=>session&&api('/api/action',Object.assign({code:session.code,pid:session.pid,type},extra||{}));
+
+/* ------------------------------ INICIO ------------------------------ */
+function buildHome(){
+  $('#avGrid').innerHTML=AVATARS.map(a=>`<button type="button" data-a="${a}" aria-label="Avatar ${a}">${a}</button>`).join('');
+  $('#swatches').innerHTML=COLORS.map(c=>`<button type="button" data-c="${c}" style="--c:${c}" aria-label="Color"></button>`).join('');
+  $('#name').value=prof.name||'';
+  paintProfile();
+  $('#avGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;prof.avatar=b.dataset.a;paintProfile();};
+  $('#swatches').onclick=e=>{const b=e.target.closest('button');if(!b)return;prof.color=b.dataset.c;paintProfile();};
+  $('#name').oninput=()=>{prof.name=$('#name').value;saveProf();};
+  $('#code').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'');};
+  $('#btnCreate').onclick=()=>enter('/api/create');
+  $('#btnJoin').onclick=()=>enter('/api/join');
+  $('#code').onkeydown=e=>{if(e.key==='Enter')enter('/api/join');};
+  $('#name').onkeydown=e=>{if(e.key==='Enter')enter($('#code').value.length===4?'/api/join':'/api/create');};
+}
+function paintProfile(){
+  const pa=$('#prevAv');pa.textContent=prof.avatar;pa.style.setProperty('--c',prof.color);
+  document.querySelectorAll('#avGrid button').forEach(b=>b.classList.toggle('sel',b.dataset.a===prof.avatar));
+  document.querySelectorAll('#swatches button').forEach(b=>b.classList.toggle('sel',b.dataset.c===prof.color));
+  saveProf();
+}
+async function enter(path){
+  const err=$('#homeErr');err.textContent='';
+  const name=$('#name').value.trim();
+  if(!name){err.textContent='Escribe tu nombre primero 😉';$('#name').focus();return;}
+  const body={name,avatar:prof.avatar,color:prof.color};
+  if(path==='/api/join'){body.code=$('#code').value.trim();if(body.code.length!==4){err.textContent='El código tiene 4 letras';$('#code').focus();return;}}
+  $('#btnCreate').disabled=$('#btnJoin').disabled=true;
+  const r=await api(path,body);
+  $('#btnCreate').disabled=$('#btnJoin').disabled=false;
+  if(!r.ok){err.textContent=r.data.error||'No se pudo entrar';return;}
+  session={code:r.data.code,pid:r.data.pid};saveSession();
+  history.replaceState(null,'',location.pathname);
+  connect();
+}
+
+/* ------------------------------ CONEXIÓN ------------------------------ */
+function connect(){
+  if(es)es.close();
+  es=new EventSource('/api/events?code='+encodeURIComponent(session.code)+'&pid='+encodeURIComponent(session.pid));
+  es.onmessage=e=>{S=JSON.parse(e.data);offset=S.now-Date.now();$('#conn').classList.remove('show');render();};
+  es.addEventListener('gone',e=>{
+    let why='';try{why=JSON.parse(e.data).why}catch(_){}
+    dropSession(why==='kicked'?'El anfitrión te ha sacado de la sala':(why==='left'?'':'La partida ya no existe'));
+  });
+  es.onerror=()=>{$('#conn').classList.add('show');};
+}
+function dropSession(msg){
+  if(es){es.close();es=null;}
+  session=null;S=null;viewKey='';saveSession();
+  $('#conn').classList.remove('show');
+  show('home');if(msg)toast(msg);
+}
+
+/* ------------------------------ RENDER ------------------------------ */
+function render(){
+  if(!S)return;
+  if(S.phase==='lobby')renderLobby();
+  else if(S.phase==='question')renderQuestion();
+  else if(S.phase==='reveal')renderReveal();
+  else renderFinal();
+}
+const me=()=>S.players.find(p=>p.sid===S.you);
+
+function renderLobby(){
+  if(viewKey!=='lobby'){viewKey='lobby';show('lobby');
+    $('#codeTiles').innerHTML=[...S.code].map(c=>`<span>${c}</span>`).join('');
+    $('#lobbyGrid').dataset.tab='players';
+    document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==='players'));
+    $('#syl').scrollTop=0;
+  }
+  $('#count').textContent=`👥 ${S.players.length} / ${S.max}`;
+  $('#players').innerHTML=S.players.map(p=>`<div class="pt ${p.connected?'':'off'}">${avHTML(p)}<div style="min-width:0"><b>${esc(p.name)}${p.sid===S.you?' (tú)':''}</b>${p.host?'<span class="tag">👑 Anfitrión</span>':''}</div>${S.isHost&&p.sid!==S.you?`<button class="x" data-k="${p.sid}" title="Expulsar">✕</button>`:''}</div>`).join('');
+  const st=$('#settings');
+  const N=[10,15,20,30],T=[15,20,30];
+  st.innerHTML=`<div><div class="field-label" style="margin:0 0 8px">Preguntas</div><div class="seg" data-g="n">${N.map(n=>`<button ${S.isHost?'':'disabled'} data-v="${n}" class="${S.settings.n===n?'on':''}">${n}</button>`).join('')}</div></div>
+  <div><div class="field-label" style="margin:0 0 8px">Tiempo por pregunta</div><div class="seg" data-g="time">${T.map(n=>`<button ${S.isHost?'':'disabled'} data-v="${n}" class="${S.settings.time===n?'on':''}">${n} s</button>`).join('')}</div></div>`;
+  const host=S.players.find(p=>p.host);
+  $('#startArea').innerHTML=S.isHost
+    ?`<button class="btn primary" id="btnStart" style="width:100%;margin-top:16px">▶ Empezar partida</button>`
+    :`<div class="wait">Esperando a que ${host?esc(host.name):'el anfitrión'} empiece<span class="dots"></span></div>`;
+  $('#lobbyHint').textContent=S.isHost?'Pasa el código o el enlace a tus amigos. Empieza cuando estén todos.':'¡Ya estás dentro! Mientras esperas, repasa el temario 👉';
+}
+
+function renderQuestion(){
+  const q=S.q;const key='q'+q.i;
+  if(viewKey!==key){
+    viewKey=key;locked=!!S.mine;show('question');
+    $('#qNum').textContent=`Pregunta ${q.i+1} / ${q.total}`;
+    $('#qTopic').textContent=`${q.icon} ${q.topic}`;
+    $('#qText').textContent=q.text;
+    const tf=q.type==='tf';
+    const o=$('#opts');o.className='opts'+(tf?' tf':'');
+    o.innerHTML=q.options.map((t,i)=>`<button class="opt o${tf?(i?1:3):i}${tf?' tf':''}" data-i="${i}">${tf?'':`<span class="l">${LETTERS[i]}</span>`}<span>${esc(t)}</span></button>`).join('');
+    if(S.mine)lockOpts(S.mine.choice);
+  }
+  const m=me();
+  $('#qScore').innerHTML=`⭐ ${m.score} pts${m.streak>=2?` · 🔥 ${m.streak}`:''}`;
+  $('#qStatus').textContent=S.mine?`✔ Respuesta enviada · ${q.answered}/${q.online} han respondido`:`${q.answered}/${q.online} han respondido`;
+}
+function lockOpts(choice){
+  document.querySelectorAll('#opts .opt').forEach(b=>{b.disabled=true;if(+b.dataset.i===choice)b.classList.add('picked');else b.classList.add('dim');});
+}
+function pick(i){
+  if(!S||S.phase!=='question'||locked)return;
+  locked=true;S.mine={choice:i};lockOpts(i);
+  $('#qStatus').textContent='✔ Respuesta enviada · esperando al resto…';
+  act('answer',{choice:i});
+}
+$('#opts').onclick=e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.i);};
+document.addEventListener('keydown',e=>{
+  if(!S||S.phase!=='question')return;
+  const k=e.key.toLowerCase();let i=-1;
+  if('1234'.includes(k)&&k)i=+k-1;else if('abcd'.includes(k)&&k.length===1)i='abcd'.indexOf(k);
+  if(i>=0&&i<S.q.options.length)pick(i);
+});
+
+function rankHTML(players,opts){
+  opts=opts||{};
+  const youSid=S.you;
+  const limit=opts.all?players.length:10;
+  let rows=players.slice(0,limit);
+  const youIdx=players.findIndex(p=>p.sid===youSid);
+  let html='';
+  const medal=r=>r===1?'🥇':r===2?'🥈':r===3?'🥉':r;
+  const row=(p,i)=>`<div class="rk ${p.sid===youSid?'me':''} ${p.connected?'':'off'}" style="--i:${i}"><div class="n">${medal(p.rank)}</div>${avHTML(p)}<div class="nm">${esc(p.name)}${p.streak>=3?`<small>🔥 racha de ${p.streak}</small>`:''}</div>${opts.gains&&p.gained>0?`<span class="g">+${p.gained}</span>`:''}${opts.delta?`<span class="d ${p.delta>0?'up':p.delta<0?'dn':'eq'}">${p.delta>0?'▲'+p.delta:p.delta<0?'▼'+(-p.delta):'–'}</span>`:''}<div class="sc">${p.score}</div></div>`;
+  html=rows.map(row).join('');
+  if(!opts.all&&youIdx>=limit){html+=`<div class="gap">···</div>`+row(players[youIdx],limit);}
+  return html;
+}
+
+function renderReveal(){
+  const q=S.q,r=S.reveal,key='r'+q.i;
+  if(viewKey!==key){
+    viewKey=key;show('reveal');
+    $('#rNum').textContent=`Pregunta ${q.i+1} / ${q.total} · Resultados`;
+    const mine=S.mine,m=me();
+    let b;
+    if(!mine||mine.choice<0)b=`<div class="banner no"><span>⏱</span><div>Se acabó el tiempo<small>No respondiste a tiempo</small></div></div>`;
+    else if(mine.correct)b=`<div class="banner ok"><span>✔</span><div>¡Correcto!<small>${m.streak>=2?`🔥 Racha de ${m.streak} (bonus incluido)`:'Más rápido = más puntos'}</small></div><span class="pts">+${mine.gained}</span></div>`;
+    else b=`<div class="banner ko"><span>✖</span><div>Casi…<small>Fíjate en la respuesta correcta</small></div></div>`;
+    $('#banner').innerHTML=b;
+    const tf=q.type==='tf';
+    const o=$('#rOpts');o.className='opts'+(tf?' tf':'');
+    o.innerHTML=q.options.map((t,i)=>{
+      const right=i===r.correct,mineSel=mine&&mine.choice===i;
+      return `<div class="opt o${tf?(i?1:3):i}${tf?' tf':''} ${right?'right':'wrong'} ${mineSel?'picked':''}" style="cursor:default">${tf?'':`<span class="l">${LETTERS[i]}</span>`}<span>${esc(t)}</span><span class="cnt">${right?'✔ ':''}${r.counts[i]}</span></div>`;}).join('');
+    $('#expl').innerHTML=`<b>💡 Por qué:</b> ${esc(r.explanation)}`;
+    const rs=$('#rStreak');rs.style.display='none';
+    $('#btnNext').style.display=S.isHost?'':'none';
+    $('#btnNext').textContent=r.last?'Ver resultados →':'Siguiente →';
+    $('#rank').innerHTML=rankHTML(S.players,{gains:true,delta:true});
+    $('#rankMore').innerHTML=S.players.length>10?`<a href="#" class="link" id="showAll">Ver los ${S.players.length} jugadores</a>`:'';
+    const sa=$('#showAll');if(sa)sa.onclick=ev=>{ev.preventDefault();$('#rank').innerHTML=rankHTML(S.players,{gains:true,delta:true,all:true});sa.remove();};
+  }
+}
+$('#btnNext').onclick=()=>act('next');
+
+function renderFinal(){
+  if(viewKey==='final')return;
+  viewKey='final';show('final');
+  const P=S.players;
+  const slot=(p,c)=>p?`<div class="pod p${c}">${c===1?'<div class="crown">👑</div>':''}${avHTML(p)}<div class="nm">${esc(p.name)}</div><div class="sc">${p.score}</div><div class="blk">${c}</div></div>`:'';
+  $('#podium').innerHTML=slot(P[1],2)+slot(P[0],1)+slot(P[2],3);
+  $('#finalRank').innerHTML=rankHTML(P,{all:true});
+  const total=S.review.length,ok=S.myCorrect,m=me();
+  const bad=S.review.filter(r=>r.choice!==r.correct);
+  $('#myResult').innerHTML=`<div style="display:flex;gap:18px;align-items:center;margin:8px 0 4px"><div><div class="score-big">${ok}/${total}</div><div class="muted" style="font-weight:700">aciertos</div></div><div><div class="score-big" style="color:var(--mint)">${m.rank}º</div><div class="muted" style="font-weight:700">${m.score} puntos</div></div></div><div class="muted" style="font-weight:700">${bad.length?`Repasa estas ${bad.length} para el examen 👇`:'¡Ni un fallo! Estás listo/a para el examen 🎉'}</div>`;
+  $('#review').innerHTML=bad.map(r=>`<div class="it"><span class="tg">${esc(r.topic)}</span><b class="q">${esc(r.text)}</b><div class="you">${r.choice<0?'⏱ Sin respuesta':'✖ Tú: '+esc(r.options[r.choice])}</div><div class="ok">✔ ${esc(r.options[r.correct])}</div><div class="muted" style="margin-top:4px">💡 ${esc(r.explanation)}</div></div>`).join('');
+  $('#btnAgain').style.display=S.isHost?'':'none';
+  $('#againWait').style.display=S.isHost?'none':'';
+  if(P[0]&&P[0].sid===S.you||m.rank<=3)confetti();
+}
+$('#btnAgain').onclick=()=>act('again');
+$('#btnExit').onclick=async()=>{await act('leave');dropSession('');};
+
+/* ------------------------------ LOBBY: eventos ------------------------------ */
+$('#players').onclick=e=>{const b=e.target.closest('.x');if(b)act('kick',{sid:b.dataset.k});};
+$('#settings').onclick=e=>{const b=e.target.closest('button');if(!b||!S.isHost)return;const g=b.parentElement.dataset.g;act('settings',{n:g==='n'?+b.dataset.v:S.settings.n,time:g==='time'?+b.dataset.v:S.settings.time});};
+$('#startArea').onclick=e=>{if(e.target.closest('#btnStart'))act('start',{n:S.settings.n,time:S.settings.time});};
+$('#btnLeave').onclick=async()=>{await act('leave');dropSession('');};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#lobbyGrid').dataset.tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));};
+$('#btnCopy').onclick=async()=>{
+  const link=location.origin+'/?sala='+S.code;
+  try{await navigator.clipboard.writeText(link);toast('Enlace copiado 🔗');}
+  catch(e){const t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('Enlace copiado 🔗');}catch(_){toast(link);}t.remove();}
+};
+
+/* ------------------------------ TEMPORIZADORES ------------------------------ */
+function loop(){
+  if(S){
+    const now=Date.now()+offset;
+    if(S.phase==='question'&&S.q){
+      const left=Math.max(0,S.q.deadline-now),pct=left/(S.q.limit*1000)*100;
+      const ring=$('#ring');ring.style.setProperty('--p',pct);ring.classList.toggle('low',left<=5000&&left>0);
+      $('#ringNum').textContent=Math.ceil(left/1000);
+    }else if(S.phase==='reveal'&&S.reveal){
+      const left=Math.max(0,S.reveal.nextAt-now);
+      $('#nfill').style.width=(left/11000*100)+'%';
+      $('#nsec').textContent='Siguiente en '+Math.ceil(left/1000)+' s';
+    }
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ------------------------------ CONFETI ------------------------------ */
+function confetti(){
+  const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#5eead4','#ffd166','#ff6b81','#b69cff','#5bb4ff'];
+  const ps=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,r:4+Math.random()*6,vx:-1+Math.random()*2,vy:2+Math.random()*3.5,a:Math.random()*6,va:-.2+Math.random()*.4,c:cols[Math.random()*cols.length|0]}));
+  let f=0;(function step(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore();});
+    if(++f<260)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height);})();
+}
+
+/* ------------------------------ ARRANQUE ------------------------------ */
+$('#syl').innerHTML=SYL.map(s=>`<details><summary><span>${s[0]}</span>${s[1]}</summary><div class="body">${s[2]}</div></details>`).join('');
+buildHome();
+const urlCode=(new URLSearchParams(location.search).get('sala')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+if(urlCode){
+  if(session&&session.code!==urlCode){session=null;saveSession();}
+  $('#code').value=urlCode;
+  $('#homeErr').textContent='Te han invitado a la partida '+urlCode+'. Elige tu nombre y avatar y pulsa «Unirme».';
+  $('#homeErr').style.color='var(--mint)';
+}
+if(session)connect();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
